@@ -1,0 +1,1901 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+	<meta name="keywords" content="Portafolio, Ingeniero, Modelado3D, Fotografía, RV, Programación">
+    <title>Portafolio Gustavo Bustamante</title>
+    <link rel="icon" type="image/png" href="img/favicon.png">
+  <style>
+        /* Colores */
+        :root {
+            --verde-manzana: #05DF72;
+            --azul: #002447;        
+            --naranja: #FF8C00;     
+            --azul-prog: #87CEEB;      
+            --rojo-foto: #D31145; 
+            --morado: #7A00E6; 
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            background-color: #000;
+            color: #fff;
+        }
+
+        /* --- NAVEGACIÓN --- */
+        header {
+            position: fixed;
+            top: 0;
+            width: 100%;
+            background-color: var(--verde-manzana);
+            border-bottom: 1px solid #333;
+            z-index: 1000;
+        }
+
+        nav ul {
+            list-style: none;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 15px 10px;
+            gap: 20px; 
+        }
+
+        nav ul li a {
+            color: #000; 
+            text-decoration: none;
+            font-weight: 600;
+            font-size: 0.95rem; 
+            transition: color 0.3s;
+            white-space: nowrap;
+        }
+
+        nav ul li a:hover {
+            color: #fff;
+        }
+
+        /* Menú */
+        .dropdown {
+            position: relative;
+        }
+
+        .dropdown-content {
+            display: none;
+            position: absolute;
+            top: 100%;
+            left: 50%;
+            transform: translateX(-50%);
+            background-color: var(--verde-manzana);
+            min-width: 160px;
+            box-shadow: 0px 8px 16px rgba(0,0,0,0.5);
+            border-radius: 5px;
+            overflow: hidden;
+        }
+
+        .dropdown-content a {
+            color: #000;
+            padding: 12px 16px;
+            display: block;
+            text-align: center;
+            border-bottom: 1px solid rgba(0,0,0,0.1);
+        }
+
+        .dropdown-content a:hover {
+            background-color: #000;
+            color: var(--verde-manzana);
+        }
+
+        .dropdown:hover .dropdown-content {
+            display: block;
+        }
+
+        
+        
+        
+        
+        /* QUIÉN SOY  */
+        #quien-soy {
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            background: #000;
+            padding: 100px 8% 50px 8%;
+        }
+
+        .hero-izq {
+            flex: 1;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .foto-perfil {
+            width: 100%;
+            max-width: 350px; 
+            aspect-ratio: 1.4 / 2; 
+            object-fit: cover;
+           
+            background-color: rgba(0,0,0,0.3);
+            border-radius: 4px;
+        }
+
+        .hero-der {
+            flex: 1.2; 
+            padding-left: 60px;
+        }
+
+        .hero-der h1 {
+            font-size: 3.5rem;
+            margin-bottom: 5px;
+            color: var(--verde-manzana);
+        }
+
+        .hero-der h2 {
+            font-size: 1.5rem;
+            color: #ccc;
+            margin-bottom: 30px;
+            font-weight: 400;
+        }
+
+        .hero-der p {
+            font-size: 1.1rem;
+            line-height: 1.7;
+            color: #eee;
+            text-align: justify;
+        }
+        
+        
+        
+        
+        /* HERRAMIENTASsss */
+       #herramientas {
+            background-color: #000; 
+            padding: 60px 8%;
+        }
+
+        .titulo-centro {
+            text-align: center;
+            font-size: 3rem;
+            text-transform: uppercase;
+            margin-bottom: 15px;
+            color: #fff;
+        }
+
+        .desc-centro {
+            text-align: center;
+            font-size: 1.1rem;
+            color: #ccc;
+            margin-bottom: 50px;
+            max-width: 800px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+
+        .contenedor-herr {
+            display: flex;
+            gap: 30px;
+            justify-content: center;
+            flex-wrap: wrap;
+        }
+
+        .caja-herr {
+            background-color: rgba(255, 255, 255, 0.05);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            border-radius: 10px;
+            padding: 30px;
+            flex: 1;
+            min-width: 280px;
+            text-align: center;
+            transition: transform 0.3s;
+        }
+
+        .caja-herr:hover {
+            transform: translateY(-5px);
+            background-color: rgba(255, 255, 255, 0.08);
+        }
+
+        .caja-herr h3 {
+            font-size: 1.3rem;
+            color: var(--verde-manzana); 
+            margin-bottom: 25px;
+        }
+
+        .grid-iconos {
+            display: flex;
+            justify-content: center;
+            flex-wrap: wrap;
+            gap: 20px;
+        }
+
+        .grid-iconos img {
+            width: 60px; 
+            height: 60px;
+            object-fit: contain;
+            filter: drop-shadow(0px 4px 6px rgba(0,0,0,0.5));
+            transition: transform 0.2s;
+        }
+
+        .grid-iconos img:hover {
+            transform: scale(1.15);
+        }
+
+        .iconos-pequenos img {
+            width: 45px;
+            height: 45px;
+        }
+        
+        
+        
+
+        /* MODELADO 3D */
+        #modelado-3d {
+            background-color: #000;
+            padding: 60px 8%;
+        }
+
+        .titulo-izq {
+            text-align: left;
+            font-size: 3rem;
+            text-transform: uppercase;
+            border-top: 2px solid; 
+            border-bottom: 2px solid; 
+            padding-top: 15px; 
+            padding-bottom: 15px; 
+            margin-bottom: 40px;
+        }
+        
+
+        #modelado-3d .titulo-izq {
+            color: var(--verde-manzana);
+            border-color: var(--verde-manzana);
+        }
+
+        /* PROYECTO DESTACADO */
+        #proyecto-destacado {
+            background-color: #000;
+            padding: 60px 8%;
+        }
+
+        #proyecto-destacado .titulo-izq {
+            color: var(--verde-manzana);
+            border-color: var(--verde-manzana);
+        }
+
+        #proyecto-destacado .subtitulo-izq {
+            color: var(--verde-manzana);
+            font-size: clamp(1.45rem, 2.5vw, 2rem);
+            line-height: 1.25;
+            margin-bottom: 18px;
+        }
+
+            #proyecto-destacado .desc-seccion {
+            max-width: 100%;
+            width: 100%;
+            margin-bottom: 28px;
+        }
+        .carrusel-proyecto {
+            width: 70%;
+            max-width: 950px;
+            margin: 35px auto 0;
+        }
+
+        .carrusel-proyecto .img-16-9 {
+            width: 100%;
+            aspect-ratio: 16 / 9;
+            max-height: 680px;
+            object-fit: contain;
+            object-position: center;
+            background-color: #111;
+            border: 1px solid #333;
+            border-radius: 10px;
+        }
+
+        .carrusel-proyecto .flecha-tarjeta {
+            top: calc((100% - 25px) / 2);
+        }
+
+        .carrusel-proyecto .puntos-tarjeta {
+            flex-wrap: wrap;
+            max-width: 95%;
+            gap: 10px;
+            padding-top: 16px;
+        }
+
+        /* ACCESO AL RECORRIDO VIRTUAL */
+        .cta-recorrido {
+            width: 100%;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            gap: 18px;
+            margin: 38px auto 5px;
+            padding: 15px 10px;
+            text-align: center;
+        }
+
+        .cta-recorrido h3 {
+            color: #fff;
+            font-size: clamp(1.2rem, 2.5vw, 1.7rem);
+            font-weight: 600;
+            line-height: 1.4;
+        }
+
+        .btn-comenzar {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            min-width: 180px;
+            padding: 14px 35px;
+            background-color: var(--verde-manzana);
+            color: #000;
+            text-decoration: none;
+            font-size: 1.05rem;
+            font-weight: 700;
+            border: 2px solid var(--verde-manzana);
+            border-radius: 7px;
+            transition: all 0.3s ease;
+        }
+
+        .btn-comenzar:hover {
+            background-color: transparent;
+            color: var(--verde-manzana);
+            transform: translateY(-3px);
+            box-shadow: 0 5px 18px rgba(5, 223, 114, 0.2);
+        }
+
+        #proyecto-destacado {
+            scroll-margin-top: 70px;
+        }
+
+        @media (max-width: 600px) {
+            #proyecto-destacado {
+                padding: 45px 6%;
+            }
+
+            #proyecto-destacado .titulo-izq {
+                font-size: clamp(1.8rem, 8vw, 2.5rem);
+            }
+
+            .carrusel-proyecto .img-16-9 {
+                aspect-ratio: 4 / 3;
+            }
+
+            .carrusel-proyecto .puntos-tarjeta {
+                gap: 8px;
+            }
+
+            .cta-recorrido {
+                margin-top: 25px;
+                gap: 15px;
+            }
+
+            .btn-comenzar {
+                width: 80%;
+                max-width: 250px;
+                padding: 13px 20px;
+            }
+        }
+
+        .subtitulo-izq {
+            text-align: left;
+            font-size: 2rem;
+            margin-bottom: 20px;
+        }
+
+        #modelado-3d .subtitulo-izq {
+            color: var(--verde-manzana);
+        }
+
+        
+        
+        
+        
+        #hard-surface, #organico {
+            scroll-margin-top: 100px;
+        }
+
+        .desc-seccion {
+            font-size: 1.1rem;
+            line-height: 1.6;
+            color: #eee;
+            margin-bottom: 40px;
+            max-width: 100%;
+            text-align: justify;
+        }
+
+        /* Grid para Hard Surface */
+        .grid-hard {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 30px;
+            margin-bottom: 20px;
+        }
+
+       .item-3d {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            background-color: #1a1a1a; 
+            border: 1px solid #333; 
+            padding: 15px;
+            border-radius: 8px;
+        }
+
+        .item-3d p {
+            margin-top: 15px;
+            text-align: center;
+            font-size: 1rem;
+            color: #ddd;
+        }
+
+        
+        
+        .img-clickable {
+            width: 100%;
+            object-fit: cover;
+            cursor: pointer;
+            transition: transform 0.2s;
+            border-radius: 4px;
+        }
+
+        .img-clickable:hover {
+            transform: scale(1.03);
+            box-shadow: 0 0 15px rgba(255,255,255,0.2);
+        }
+        
+    
+        .grid-hard .img-clickable {
+            aspect-ratio: 16/9; 
+        }
+
+
+       .contenedor-organico {
+            display: flex;
+            flex-wrap: wrap; 
+            gap: 30px; 
+            margin-bottom: 20px;
+        }
+
+        .columna-maya, .columna-zbrush {
+            flex: 1; 
+            padding: 50px 40px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            text-align: center;
+        }
+
+       .columna-maya {
+            background-color: #1a1a1a; 
+            border: 1px solid #333;
+            border-radius: 10px; 
+            color: #fff; 
+        }
+        
+
+       .columna-zbrush {
+            background-color: #1a1a1a; 
+            border: 1px solid #333; 
+            border-radius: 10px; 
+            color: #fff;
+        }
+
+        .columna-maya h3 {
+            font-size: 2.5rem;
+            margin-bottom: 20px;
+            text-transform: uppercase;
+            color: #38A4BA; 
+        }
+
+        .columna-zbrush h3 {
+            font-size: 2.5rem;
+            margin-bottom: 20px;
+            text-transform: uppercase;
+            color: var(--naranja); 
+        }
+
+        .desc-organico {
+            font-size: 1.1rem;
+            line-height: 1.5;
+            margin-bottom: 25px;
+            max-width: 450px;
+            text-align: justify;
+        }
+
+        .img-organico {
+            width: 100%;
+            max-width: 400px;
+            aspect-ratio: 16/9; 
+            margin-bottom: 25px;
+            border: 2px solid rgba(255,255,255,0.1);
+        }
+        
+        
+        /* FIN ESTRUCTURA ORGÁNICO  */
+
+        
+        
+        .link-detalle {
+            position: relative;
+            cursor: pointer;
+            display: inline-block;
+        }
+
+        .icono-click {
+            width: 35px;          
+            height: auto;         
+            transition: transform 0.2s, filter 0.2s; 
+        }
+
+        .icono-click.icono-ajuste {
+            width: 45px; 
+        }        
+
+        .icono-click:hover {
+            transform: scale(1.1);
+            filter: drop-shadow(0px 0px 8px rgba(255, 255, 255, 0.6)); 
+        }
+        
+        
+        .link-detalle::after {
+            content: attr(title);
+            position: absolute;
+            bottom: 110%; 
+            left: 50%;
+            transform: translateX(-50%);
+            background-color: #fff;
+            color: #000;
+            padding: 5px 10px;
+            border-radius: 4px;
+            font-size: 0.8rem;
+            white-space: nowrap;
+            opacity: 0;
+            pointer-events: none;
+            transition: opacity 0.3s;
+            font-weight: bold;
+        }
+
+        .link-detalle:hover::after {
+            opacity: 1;
+        }
+
+        /* Vista FullHD */
+        .modal {
+            display: none; 
+            position: fixed;
+            z-index: 2000;
+            left: 0;
+            top: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(0,0,0,0.9);
+            justify-content: center;
+            align-items: center;
+        }
+
+        .modal-content {
+            max-width: 80%;
+            max-height: 90vh;
+            object-fit: contain;
+            box-shadow: 0 0 30px rgba(0,0,0,0.8);
+        }
+
+        .cerrar-modal {
+            position: absolute;
+            top: 20px;
+            right: 40px;
+            color: #fff;
+            font-size: 50px;
+            font-weight: bold;
+            cursor: pointer;
+            transition: color 0.3s;
+        }
+
+        .cerrar-modal:hover {
+            color: var(--verde-manzana);
+        }
+        
+        
+        
+
+        /* REALIDAD AUMENTADaaa  */
+        #realidad-aumentada { 
+            background-color: #000; 
+            padding: 60px 8%;
+        }
+
+        #realidad-aumentada .titulo-izq {
+            color: var(--naranja);
+            border-color: var(--naranja);
+        }
+
+        .grid-ra {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 20px;
+            margin-bottom: 20px;
+        }
+
+       .item-ra {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            background-color: #1a1a1a; 
+            border: 1px solid #333; 
+            padding: 15px;
+            border-radius: 8px;
+        }
+        
+
+        .titulo-proyecto-ra {
+            font-size: 1.1rem;
+            color: #fff;
+            margin-bottom: 15px;
+            text-align: center;
+            text-transform: uppercase;
+            font-weight: bold;
+        }
+
+        .media-ra {
+            width: 100%;
+            aspect-ratio: 16/9; 
+            object-fit: cover;
+            border-radius: 4px;
+            margin-bottom: 15px;
+        }
+
+        .item-ra p {
+            text-align: justify;
+            font-size: 1rem;
+            color: #ddd;
+            margin-bottom: 15px;
+        }
+
+        
+        .seccion-contenido {
+            min-height: 60vh;
+            padding: 100px 5%;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+        }
+
+        .seccion-contenido h2 {
+            font-size: 3rem;
+            margin-bottom: 20px;
+            text-transform: uppercase;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.5);
+        }
+
+        
+        
+        
+       #programacion { 
+            background-color: #000; 
+            color: #fff; 
+            padding: 60px 8%; 
+        } 
+
+        #programacion .titulo-izq {
+            color: var(--azul-prog);
+            border-color: var(--azul-prog);
+        }
+        
+        .contenedor-prog {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 30px;
+            margin-top: 40px;
+        }
+
+        .columna-prog {
+            flex: 1;
+            background-color: rgba(255,255,255,0.1); 
+            padding: 50px 40px;
+            border-radius: 10px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            text-align: center;
+        }
+
+        .columna-prog h3 {
+            font-size: 2.5rem;
+            margin-bottom: 20px;
+            text-transform: uppercase;
+        }
+
+        .img-prog {
+            width: 100%;
+            max-width: 400px;
+            aspect-ratio: 16/9; 
+            object-fit: cover;
+            margin-bottom: 25px;
+            border: 2px solid rgba(0,0,0,0.2);
+            border-radius: 4px;
+        }
+
+        .desc-prog {
+            font-size: 1.1rem;
+            line-height: 1.5;
+            margin-bottom: 25px;
+            max-width: 450px;
+            text-align: justify;
+        }
+        
+        
+        
+        
+    #fotografia { 
+            background-color: #000; 
+            padding: 60px 8%;
+        }
+
+        #fotografia .titulo-izq {
+            color: var(--rojo-foto);
+            border-color: var(--rojo-foto);
+        }
+
+        /* FOTOGRAFÍA */
+        .collage-fotos {
+            column-count: 5; 
+            column-gap: 15px;
+            padding-top: 20px;
+        }
+
+            .img-collage {
+            width: 100%;
+            height: auto;
+            margin-bottom: 15px; 
+            border-radius: 6px;
+            display: block; 
+            border: 3px solid transparent; 
+
+            transition: transform 0.4s ease, box-shadow 0.4s ease, border-color 0.4s ease;
+        }
+
+            .img-collage:hover {
+            transform: scale(1.04) translateY(-5px); 
+            box-shadow: 0 15px 25px rgba(0,0,0,0.6);
+            z-index: 10;
+            position: relative; 
+            border-color: var(--rojo-foto); 
+        }
+        
+        
+        
+        
+        
+        #edicion-video { 
+            background-color: #000; 
+            padding: 60px 8%;
+        }
+
+        #edicion-video .titulo-izq {
+            color: var(--morado);
+            border-color: var(--morado);
+        }
+
+        .grid-video {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 20px;
+            margin-top: 40px;
+        }
+
+       .item-video {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            background-color: #1a1a1a; /* Gris carbón */
+            border: 1px solid #333; /* Marquito sutil */
+            padding: 15px;
+            border-radius: 8px;
+            text-align: center;
+        }
+
+        .item-video a {
+            width: 100%;
+        }
+
+        .img-video {
+            width: 100%;
+            aspect-ratio: 16/9; 
+            object-fit: cover;
+            border-radius: 4px;
+            margin-bottom: 15px;
+            transition: transform 0.2s, box-shadow 0.2s;
+        }
+
+        .img-video:hover {
+            transform: scale(1.03);
+            box-shadow: 0 5px 15px rgba(255,255,255,0.2);
+        }
+
+        .desc-video {
+            font-size: 0.95rem;
+            color: #ddd;
+            margin-bottom: 15px;
+            flex-grow: 1; 
+        }
+        
+        
+        
+        
+        /* FOOTER */
+        footer {
+            scroll-margin-top: 70px;
+            background-color: var(--verde-manzana);
+            padding: 30px 20px;
+            text-align: center;
+            border-top: 1px solid #333;
+            color: #000;
+        }
+
+        .redes-sociales {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            gap: 30px;
+            margin-top: 20px;
+        }
+
+        .info-texto {
+            color: #000;
+            font-size: 1.1rem;
+        }
+
+        .btn-instagram {
+            color: #000;
+            text-decoration: none;
+            padding: 10px 25px;
+            border: 1px solid #000;
+            border-radius: 5px;
+            transition: all 0.3s;
+            font-weight: bold;
+        }
+
+        .btn-instagram:hover {
+            background-color: #000;
+            color: var(--verde-manzana);
+        }
+
+        .btn-nav {
+            cursor: pointer;
+            position: absolute;
+            top: 50%;
+            width: auto;
+            padding: 20px; 
+            margin-top: -45px;
+            color: white;
+            font-weight: bold;
+            font-size: 70px; 
+            transition: 0.3s ease;
+            user-select: none;
+            display: none; 
+            z-index: 2001;
+        }
+        .btn-nav.izq { left: 40px; } 
+        .btn-nav.der { right: 40px; }
+        .btn-nav:hover { 
+            color: #05DF72; 
+            background-color: rgba(0,0,0,0.7);
+            border-radius: 10px; 
+        }
+        
+        
+        /* ESTILOS POSTPRODUCCIÓN */
+       #postproduccion { scroll-margin-top: 100px; }
+        
+        .contenedor-post-nuevo {
+            display: flex;
+            flex-wrap: wrap; 
+            gap: 30px; 
+            margin-bottom: 20px;
+            align-items: flex-start; 
+        }
+
+        .tarjeta-post {
+            flex: 1; 
+            min-width: 300px;
+            background-color: #1a1a1a; 
+            border: 1px solid #333; 
+            border-radius: 10px; 
+            padding: 40px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            text-align: center;
+        }
+
+        .tarjeta-post h3 {
+            font-size: 2.5rem;
+            margin-bottom: 25px;
+            text-transform: uppercase;
+        }
+
+        .titulo-texturizado { color: #ED0505; }
+        .titulo-rigging { color: #0300E3; }
+
+        
+        .img-16-9 {
+            width: 100%;
+            aspect-ratio: 16/9;
+            object-fit: cover;
+            border-radius: 4px;
+            margin-bottom: 0;
+            border: 2px solid rgba(255,255,255,0.1);
+        }
+
+        /* Carruseles visibles dentro de las tarjetas */
+        .carrusel-tarjeta {
+            position: relative;
+            width: 100%;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            margin-bottom: 15px;
+        }
+
+        .carrusel-tarjeta .img-16-9 {
+            display: block;
+            cursor: pointer;
+        }
+
+        .flecha-tarjeta {
+            position: absolute;
+            top: calc((100% - 25px) / 2);
+            transform: translateY(-50%);
+            width: clamp(32px, 4vw, 44px);
+            height: clamp(32px, 4vw, 44px);
+            border: 0;
+            border-radius: 50%;
+            background: rgba(255,255,255,0.92);
+            color: #222;
+            font-size: clamp(16px, 2vw, 22px);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            z-index: 5;
+            transition: background 0.25s ease, transform 0.25s ease;
+        }
+
+        .flecha-tarjeta:hover {
+            background: var(--verde-manzana);
+            transform: translateY(-50%) scale(1.08);
+        }
+
+        .flecha-tarjeta.anterior { left: 9px; }
+        .flecha-tarjeta.siguiente { right: 9px; }
+
+        .puntos-tarjeta {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 9px;
+            min-height: 22px;
+            padding-top: 12px;
+        }
+
+        .punto-tarjeta,
+        .punto-galeria {
+            width: 9px;
+            height: 9px;
+            padding: 0;
+            border: 0;
+            border-radius: 50%;
+            background: #666;
+            cursor: pointer;
+            transition: transform 0.2s ease, background 0.2s ease;
+        }
+
+        .punto-tarjeta.activo,
+        .punto-galeria.activo {
+            background: var(--verde-manzana);
+            transform: scale(1.35);
+        }
+
+        /* Indicadores del visor ampliado */
+        .indicadores-galeria {
+            position: absolute;
+            bottom: 18px;
+            left: 50%;
+            transform: translateX(-50%);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+            z-index: 2002;
+        }
+
+        .punto-galeria {
+            background: rgba(255,255,255,0.45);
+        }
+
+        .desc-post-nueva {
+            font-size: 1rem;
+            color: #ddd;
+            line-height: 1.6;
+            margin-bottom: 25px;
+            text-align: justify;
+        }
+
+        .sub-seccion-rigging {
+            width: 100%;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+
+    
+        .tarjeta-post.rigging-tarjeta {
+            flex: 2; 
+        }
+
+      
+        .contenedor-rigging-interno {
+            display: flex;
+            width: 100%;
+            gap: 30px;
+        }
+
+     
+        .sub-seccion-rigging {
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+        
+        .hover-video { transition: transform 0.2s, box-shadow 0.2s; cursor: pointer;}
+        .hover-video:hover { transform: scale(1.03); box-shadow: 0 0 15px rgba(255,255,255,0.2); }
+
+
+        
+       /* Adaptativo */
+        @media (max-width: 1000px) {
+            #quien-soy {
+                flex-direction: column;
+                background: #000;
+                text-align: center;
+                padding-top: 140px;
+            }
+            
+            
+            .contenedor-post-nuevo,
+            .contenedor-rigging-interno {
+                flex-direction: column;
+            }
+
+            .hero-der {
+                padding-left: 0;
+                padding-top: 40px;
+            }
+
+            nav ul {
+                flex-wrap: wrap;
+                gap: 10px;
+            }
+
+            .foto-perfil {
+                max-width: 280px;
+            }
+
+            .grid-hard {
+                grid-template-columns: 1fr; 
+            }
+            
+            /* Ajuste celulares */
+            .grid-ra {
+                grid-template-columns: 1fr; 
+            }
+
+            
+            .contenedor-organico {
+                flex-direction: column;
+            }
+
+            
+            .contenedor-prog {
+                flex-direction: column;
+                
+                
+            }
+            .redes-sociales {
+                flex-direction: column;
+                gap: 15px;
+            }
+            
+            
+            .collage-fotos {
+                column-count: 4; 
+            }
+            
+            
+        
+            .grid-video {
+                grid-template-columns: 1fr; 
+            }
+
+            .tarjeta-post {
+                padding: 22px;
+                min-width: 0;
+                width: 100%;
+            }
+
+            .flecha-tarjeta {
+                width: 34px;
+                height: 34px;
+                font-size: 18px;
+            }
+
+            .flecha-tarjeta.anterior { left: 6px; }
+            .flecha-tarjeta.siguiente { right: 6px; }
+
+            .modal-content {
+                max-width: 90%;
+                max-height: 75vh;
+            }
+
+            .btn-nav {
+                font-size: 34px;
+                padding: 8px;
+            }
+
+            .btn-nav.izq { left: 5px; }
+            .btn-nav.der { right: 5px; }
+
+            .cerrar-modal {
+                right: 15px;
+                top: 10px;
+                font-size: 38px;
+            }
+        }
+    </style>
+</head>
+    
+<body>
+
+    <header>
+        <nav>
+            <ul>
+                <li><a href="#quien-soy">¿Quién soy?</a></li>
+                <li><a href="#proyecto-destacado">Destacado</a></li>
+                <li class="dropdown">
+                    <a href="#modelado-3d">Modelado 3D ▾</a>
+                    <div class="dropdown-content">
+                        <a href="#hard-surface">Hard Surface</a>
+                        <a href="#organico">Orgánico</a>
+                        <a href="#postproduccion">Postproducción 3D</a>
+                    </div>
+                </li>
+                <li><a href="#realidad-aumentada">Realidad Aumentada</a></li>
+                <li><a href="#programacion">Programación</a></li>
+                <li><a href="#fotografia">Fotografía</a></li>
+                <li><a href="#edicion-video">Edición de video</a></li>
+                <li><a href="#contacto">Contáctame</a></li>
+            </ul>
+        </nav>
+    </header><br>
+
+    
+    
+
+
+    <section id="quien-soy">
+        <div class="hero-izq">
+            <img src="img/perfil4.png" alt="Gustavo Bustamante" class="foto-perfil">
+        </div>
+        <div class="hero-der">
+            <div style="text-align: center;">
+                <h1>Gustavo Bustamante</h1>
+                <h2>Ingeniero en Comunicación Multimedia</h2>
+            </div>
+            <p>
+                Soy una persona curiosa, resiliente y comprometida con el aprendizaje constante. Disfruto enfrentar nuevos retos y dar lo mejor de mí en cada proyecto, entendiendo que los errores son una oportunidad para crecer y mejorar. Mi pasión por los atardeceres, la naturaleza, el cielo y la música influye en mi creatividad y en la forma en que observo el mundo.<br><br>
+
+                Profesionalmente, me interesa el modelado 3D de objetos y personajes orgánicos, así como la fotografía, áreas que me permiten combinar creatividad y atención al detalle. También disfruto la programación y las tecnologías digitales, ya que complementan mi perfil y me motivan a seguir creando experiencias innovadoras visualmente e interactivas.<br><br>
+                
+                Me considero una persona confiable, responsable y analítica, con la capacidad de adaptarme a diferentes entornos de trabajo y afrontar desafíos de manera organizada. Disfruto colaborar en equipo, aportar ideas y mantener una comunicación clara y efectiva para alcanzar objetivos en común. En cada proyecto busco dar lo mejor de mí, comprometiéndome con la calidad de los resultados y manteniendo una actitud proactiva orientada al aprendizaje y la mejora continua.
+
+            </p>
+        </div>
+    </section>
+    
+    
+    
+
+    <section id="herramientas">
+        <h2 class="titulo-centro">Software y Herramientas</h2>
+        <p class="desc-centro">Tecnologías y programas en los que he desarrollado experiencia práctica a lo largo de mis proyectos.</p>
+        
+        <div class="contenedor-herr">
+            
+            <div class="caja-herr">
+                <h3>Modelado 3D y Motores</h3>
+                <div class="grid-iconos">
+                 
+                    <img src="img/3d.webp" alt="3ds Max" title="Autodesk 3ds Max">
+                    <img src="img/maya.png" alt="Maya" title="Autodesk Maya">
+                    <img src="img/zb.jpg" alt="ZBrush" title="ZBrush">
+                    <img src="img/unity.png" alt="Unity" title="Unity">
+                    
+                </div>
+            </div>
+            
+
+            <div class="caja-herr">
+                <h3>Edición y Diseño Visual</h3>
+                <div class="grid-iconos">
+                    <img src="img/premiere.png" alt="Premiere" title="Adobe Premiere">
+                    <img src="img/capcut.webp" alt="CapCut" title="CapCut">
+                    <img src="img/canva.webp" alt="Canva" title="Canva">
+                </div>
+            </div>
+            
+
+            <div class="caja-herr">
+                <h3>Conocimientos Complementarios</h3>
+                <div class="grid-iconos iconos-pequenos">
+                    <img src="img/illustrator.webp" alt="Illustrator" title="Adobe Illustrator">
+                    <img src="img/lightroom.png" alt="Lightroom" title="Adobe Lightroom">
+                    <img src="img/word.png" alt="Word" title="Microsoft Word">
+                    <img src="img/excel.png" alt="Excel" title="Microsoft Excel">
+                    <img src="img/dw.jpg" alt="PowerPoint" title="Microsoft PowerPoint">
+                </div>
+            </div>
+
+        </div>
+    </section>
+
+    <!-- PROYECTO DESTACADO -->
+    <section id="proyecto-destacado">
+        <h2 class="titulo-izq">Proyecto destacado</h2>
+
+        <h3 class="subtitulo-izq">
+            Recorrido Virtual del Centro Cultural y Recreativo Ecatepec
+        </h3>
+
+        <p class="desc-seccion">
+            El proyecto comprendió el modelado y texturizado tridimensional de las
+            instalaciones, estructuras, mobiliario y elementos que integran el Centro
+            Cultural y Recreativo Ecatepec, mediante Autodesk 3ds Max. Posteriormente,
+            los recursos se integraron en Unity para desarrollar un recorrido virtual
+            interactivo que permite explorar los distintos espacios del recinto y
+            conocer sus instalaciones.
+        </p>
+
+        <!-- Carrusel de 13 fotografías del recorrido virtual -->
+        <div class="carrusel-tarjeta carrusel-proyecto"
+             data-imagenes="com/rv1.png,com/rv2.png,com/rv3.png,com/rv4.png,com/rv5.png,com/rv6.png,com/rv7.png,com/rv8.png,com/rv9.png,com/rv10.png,com/rv11.png,com/rv12.png,com/rv13.png">
+
+            <button class="flecha-tarjeta anterior"
+                    type="button"
+                    aria-label="Fotografía anterior">
+                &#10094;
+            </button>
+
+            <img src="com/rv1.png"
+                 data-galeria="img/rv1.png,img/rv2.png,img/rv3.png,img/rv4.png,img/rv5.png,img/rv6.png,img/rv7.png,img/rv8.png,img/rv9.png,img/rv10.png,img/rv11.png,img/rv12.png,img/rv13.png"
+                 data-indice="0"
+                 alt="Vista del recorrido virtual del Centro Cultural y Recreativo Ecatepec"
+                 class="img-clickable img-16-9"
+                 loading="lazy">
+
+            <button class="flecha-tarjeta siguiente"
+                    type="button"
+                    aria-label="Fotografía siguiente">
+                &#10095;
+            </button>
+
+            <div class="puntos-tarjeta" aria-label="Seleccionar fotografía"></div>
+        </div>
+
+        <!-- Acceso a la versión interactiva del recorrido -->
+        <div class="cta-recorrido">
+            <h3>Conoce por tu cuenta el Recorrido Virtual</h3>
+
+            <a href="RecorridoWeb/index.html"
+                class="btn-comenzar"
+                target="_blank"
+                 rel="noopener noreferrer">
+                 Comenzar
+            </a>
+            
+        </div>
+    </section>
+
+    <section id="modelado-3d">
+        <h2 class="titulo-izq">Modelado 3D</h2>
+        
+        <p class="desc-seccion">Con experiencia en modelado Hard Surface mediante 3ds Max y modelado orgánico utilizando Maya, ambos pertenecientes a la suite de Autodesk. Además, cuento con conocimientos en escultura digital en ZBrush para la creación de personajes y modelos de alto nivel de detalle.</p> 
+
+        <h3 id="hard-surface" class="subtitulo-izq">Hard Surface</h3>
+        
+        <p class="desc-seccion">Algunos de modelos Hard Surface creados en Autodesk 3ds Max. Cada modelo fue diseñado y texturizado con el objetivo de lograr una apariencia realista, manteniendo una topología optimizada y un enfoque low poly para garantizar un rendimiento eficiente sin comprometer la calidad visual.</p>
+        
+        <div class="grid-hard">
+            <div class="item-3d">
+                <img src="com/camar.jpg" data-hd="img/camar.jpg" alt="Cama antigua" class="img-clickable" loading="lazy">
+                <p>Cama antigua con detalles de oxidación.</p> <br>
+                <a href="https://skfb.ly/pKNNx" target="_blank" title="Ver más a detalle" class="link-detalle">
+                    <img src="img/sketchfab.png" alt="Ver detalle en Sketchfab" class="icono-click">
+                </a>
+            </div>
+            <div class="item-3d">
+                <img src="com/botesr.jpg" data-hd="img/botesr.jpg" alt="Botes separadores de residuos" class="img-clickable" loading="lazy">
+                <p>Botes separadores de residuos: plástico, orgánico, inorgánico. </p><br>
+                <a href="https://skfb.ly/pKNOv" target="_blank" title="Ver más a detalle" class="link-detalle">
+                    <img src="img/sketchfab.png" alt="Ver detalle en Sketchfab" class="icono-click">
+                </a>
+            </div>
+            <div class="item-3d">
+                <img src="com/restiradorr.jpg" data-hd="img/restiradorr.jpg" alt="Restirador blanco" class="img-clickable" loading="lazy">
+                <p>Restirador blanco, con acabados en madera.</p><br>
+                <a href="https://skfb.ly/pKNPv" target="_blank" title="Ver más a detalle" class="link-detalle">
+                    <img src="img/sketchfab.png" alt="Ver detalle en Sketchfab" class="icono-click">
+                </a>
+            </div>
+            <div class="item-3d">
+                <img src="com/sillaresr.jpg" data-hd="img/sillaresr.jpg" alt="Silla para restirador" class="img-clickable" loading="lazy">
+                <p>Silla para restirador de plástico y aluminio.</p><br>
+                <a href="https://skfb.ly/pKNPM" target="_blank" title="Ver más a detalle" class="link-detalle">
+                    <img src="img/sketchfab.png" alt="Ver detalle en Sketchfab" class="icono-click">
+                </a>
+            </div>
+            <div class="item-3d">
+                <img src="com/dispapelr.jpg" data-hd="img/dispapelr.jpg" alt="Dispensador de papel higiénico" class="img-clickable" loading="lazy">
+                <p>Dispensador de papel higiénico .</p><br>
+                <a href="https://skfb.ly/pKNQB" target="_blank" title="Ver más a detalle" class="link-detalle">
+                    <img src="img/sketchfab.png" alt="Ver detalle en Sketchfab" class="icono-click">
+                </a>
+            </div>
+            <div class="item-3d">
+                <img src="com/escritoriobr.jpg" data-hd="img/escritoriobr.jpg" alt="Escritorio de escuela" class="img-clickable" loading="lazy">
+                <p>Escritorio de escuela.</p><br>
+                <a href="https://skfb.ly/pKNQ8" target="_blank" title="Ver más a detalle" class="link-detalle">
+                    <img src="img/sketchfab.png" alt="Ver detalle en Sketchfab" class="icono-click">
+                </a>
+            </div>
+        </div>
+        
+
+        <h3 id="organico" class="subtitulo-izq">Orgánico</h3>
+        
+        <div class="contenedor-organico">
+            
+            <div class="columna-maya">
+                <h3>MAYA</h3>
+                <p class="desc-organico">Se desarrolló el personaje Aang utilizando Autodesk Maya, software especializado en el modelado de personajes y formas orgánicas. El modelo fue construido con una topología low poly, optimizada para su uso en aplicaciones interactivas y entornos en tiempo real, manteniendo un equilibrio entre rendimiento y calidad visual.</p>
+                
+                <img src="com/angustias.jpg" data-hd="img/angustias.jpg" alt="Modelo de personaje Aang en Maya" class="img-clickable img-organico" loading="lazy">
+                
+                <p class="desc-organico">El cuerpo completo del personaje fue modelado desde cero, y a partir de la geometría base se realizaron procesos de extrusión para crear las distintas prendas y accesorios que conforman su vestimenta. Posteriormente, el modelo fue desplegado mediante UVs y texturizado en un software externo, lo que permitió una mayor libertad artística y un acabado visual más detallado y estilizado.</p>
+                <a href="https://skfb.ly/pKNVF" target="_blank" title="Ver más a detalle" class="link-detalle">
+                    <img src="img/sketchfab.png" alt="Ver en Sketchfab" class="icono-click">
+                </a>
+            </div>
+
+            <div class="columna-zbrush">
+                <h3>ZBrush</h3>
+                <p class="desc-organico">Este personaje fue desarrollado en ZBrush utilizando un flujo de trabajo orientado a escultura digital de alta resolución. Gracias a la gran densidad de polígonos que permite el software, fue posible trabajar con un alto nivel de detalle en elementos como la musculatura, la vestimenta y el cabello, logrando una apariencia más orgánica y realista.</p>
+                
+                <img src="com/kakashifake.jpg" data-hd="img/kakashifake.jpg" alt="Modelo de personaje en Zbrush" class="img-clickable img-organico" loading="lazy">
+                
+                <p class="desc-organico">Se emplearon diversas herramientas y pinceles de escultura para definir primero las formas principales del personaje y posteriormente refinar los detalles más complejos. Finalmente, el modelo fue texturizado dentro de ZBrush, complementando el trabajo de modelado y aportando mayor riqueza visual al resultado final.</p><br>
+                <a href="#" target="_blank" title="Ver más a detalle" class="link-detalle">
+                    <img src="img/sketchfab.png" alt="Ver en Sketchfab" class="icono-click">
+                </a>
+            
+                </div>
+        </div>
+        
+        
+        
+        <h3 id="postproduccion" class="subtitulo-izq">Postproducción 3D</h3>
+        
+        <div class="contenedor-post-nuevo">
+
+            <!-- TARJETA TEXTURIZADO -->
+            <div class="tarjeta-post">
+                <h3 class="titulo-texturizado">Texturizado</h3>
+
+                <div class="carrusel-tarjeta"
+                     data-imagenes="com/y1.png,com/y2.png,com/y3.png">
+                    <button class="flecha-tarjeta anterior" type="button" aria-label="Fotografía anterior">&#10094;</button>
+                    <img src="com/y1.png"
+                         data-galeria="img/y1.png,img/y2.png,img/y3.png"
+                         data-indice="0"
+                         alt="Ejemplo de texturizado 3D"
+                         class="img-clickable img-16-9"
+                         loading="lazy">
+                    <button class="flecha-tarjeta siguiente" type="button" aria-label="Fotografía siguiente">&#10095;</button>
+                    <div class="puntos-tarjeta" aria-label="Seleccionar fotografía"></div>
+                </div>
+
+                <p class="desc-post-nueva">Se realizó el mapeado UV del personaje para optimizar la distribución de las texturas. Posteriormente, el modelo fue exportado a un software de texturizado, donde se aplicaron los materiales y detalles visuales finales.</p>
+            </div>
+
+            <!-- TARJETA RIGGING -->
+            <div class="tarjeta-post rigging-tarjeta">
+                <h3 class="titulo-rigging">Rigging</h3>
+
+                <div class="contenedor-rigging-interno">
+
+                    <!-- CARRUSEL DEL ROBOT -->
+                    <div class="sub-seccion-rigging">
+                        <div class="carrusel-tarjeta"
+                             data-imagenes="com/r2.png,com/r1.png,com/r3.png">
+                            <button class="flecha-tarjeta anterior" type="button" aria-label="Fotografía anterior">&#10094;</button>
+                            <img src="com/r2.png"
+                                 data-galeria="img/r2.png,img/r1.png,img/r3.png"
+                                 data-indice="0"
+                                 alt="Ejemplo de Rigging en 3D"
+                                 class="img-clickable img-16-9"
+                                 loading="lazy">
+                            <button class="flecha-tarjeta siguiente" type="button" aria-label="Fotografía siguiente">&#10095;</button>
+                            <div class="puntos-tarjeta" aria-label="Seleccionar fotografía"></div>
+                        </div>
+
+                        <p class="desc-post-nueva">Se realizó el texturizado del personaje y la creación de un sistema de rigging mediante controles, permitiendo manipular su estructura de forma eficiente para generar distintas poses y dotarlo de mayor expresividad y dinamismo.</p>
+                    </div>
+
+                    <!-- ANIMACIÓN -->
+                    <div class="sub-seccion-rigging">
+                        <a href="https://youtu.be/FFT4rgFnBf4" target="_blank" rel="noopener noreferrer" style="width: 100%;">
+                            <img src="img/ara.png" alt="Video de animación rigging" class="img-16-9 hover-video" loading="lazy">
+                        </a>
+                        <p class="desc-post-nueva">Se realizó la asignación y ajuste de pesos del esqueleto para garantizar una deformación adecuada de la malla durante la animación. Se creó una secuencia de caminata y se generó un playblast para visualizar y exportar la animación en un video.</p>
+
+                        <a href="https://youtu.be/FFT4rgFnBf4" target="_blank" rel="noopener noreferrer" title="Ver animación" class="link-detalle">
+                            <img src="img/yutu.png" alt="Ver animación en YouTube" class="icono-click">
+                        </a>
+                    </div>
+
+                </div>
+            </div>
+
+        </div>
+
+    </section>
+  
+    <div id="visorHD" class="modal">
+        <span class="cerrar-modal">&times;</span>
+        <span class="btn-nav izq" id="btnAnterior">&#10094;</span>
+        <img class="modal-content" id="imagenFullHD" style="display: none;" alt="Vista ampliada">
+        <video class="modal-content" id="videoFullHD" style="display: none;" autoplay loop muted playsinline controls></video>
+        <span class="btn-nav der" id="btnSiguiente">&#10095;</span>
+        <div class="indicadores-galeria" id="indicadoresGaleria"></div>
+    </div>
+    
+    
+    
+    
+    
+    
+    
+
+    <section id="realidad-aumentada">
+        <h2 class="titulo-izq">Realidad Aumentada</h2>
+        <p class="desc-seccion">La realidad aumentada transforma la manera en que interactuamos con el mundo al fusionar contenido digital con espacios reales. Mediante el uso de distintas herramientas y tecnologías, es posible crear experiencias inmersivas, interactivas y visualmente atractivas, donde la creatividad impulsa nuevas formas de comunicación y aprendizaje. </p>
+        
+        <div class="grid-ra">
+            <div class="item-ra">
+                <h4 class="titulo-proyecto-ra">Ofrenda "Por los que ya no estan"</h4>
+                <img src="com/ofrendap.png" data-hd="img/ofrendap.png" alt="Escena de ofrenda en realidad aumentada" class="media-ra img-clickable" loading="lazy">
+                <p><b>Trabajo colaborativo</b><br>Escena 3D desarrollada con Three.js, incluye navegación interactiva mediante el mouse para explorar el escenario desde diferentes perspectivas.</p>
+                <a href="https://ricardoglezcis.github.io/GCRRMNVBGEOfrenda/" target="_blank" title="Ver más" class="link-detalle">
+                    <img src="img/github2.png" alt="Ver código en Github" class="icono-click">
+                </a>
+            </div>
+            
+            <div class="item-ra">
+                <h4 class="titulo-proyecto-ra">El Gran Comedor de Hogwarts</h4>
+                <img src="com/gcomedor.png" data-hd="img/gcomedor.png" alt="Escena 3D del Gran Comedor de Hogwarts" class="media-ra img-clickable" loading="lazy">
+                <p><b>Trabajo colaborativo</b><br>Escena 3D desarrollada con Three.js, algunos objetos reaccionan al pasar el cursor y pueden seleccionarse para acceder a diferentes vistas del escenario.</p>
+                <a href="https://tlalokan28.github.io/Examen-Gran-Comedor/" target="_blank" title="Ver El Gran Comedor" class="link-detalle">
+                    <img src="img/github2.png" alt="Ver proyecto en Github" class="icono-click">
+                </a>
+            </div>
+            
+            <div class="item-ra">
+                <h4 class="titulo-proyecto-ra">Escanea el QR BEE - HONEY</h4>
+                <img src="com/raqr.png" data-hd="img/raqr.png" alt="Proyecto de AR con código QR" class="media-ra img-clickable" loading="lazy">
+                <p>Tras escanear el código QR, un toque en la pantalla despliega el elemento de realidad aumentada. Al tocar nuevamente, se inicia la reproducción de música para enriquecer la experiencia.</p>
+            </div>
+            
+            <div class="item-ra">
+                <h4 class="titulo-proyecto-ra">Volver unos años atrás en Varsovia </h4>
+                <img src="com/varsovia2.png" data-hd="img/varsovia2.png" alt="Proyecto VR sobre Varsovia" class="media-ra img-clickable" loading="lazy">
+                <p><b>Trabajo colaborativo</b><br>Proyecto desarrollado mediante el modelado de objetos en 3ds Max y su implementación en Unity. La experiencia está optimizada para visores de realidad virtual.</p><br>
+                <a href="https://www.youtube.com/watch?v=p-OmUY5BZOs" target="_blank" title="Viajar a Varsovia" class="link-detalle">
+                    <img src="img/yutu.png" alt="Ver video en YouTube" class="icono-click">
+                </a>
+            </div>
+            
+            <div class="item-ra">
+                <h4 class="titulo-proyecto-ra">Recorrido por el Edificio C de la ICM</h4>
+                <img src="com/icm.png" data-hd="img/icm.png" alt="Recorrido virtual del edificio C" class="media-ra img-clickable" loading="lazy">
+                <p><b>Trabajo colaborativo</b><br>Recorrido inmersivo del Edificio C de Ingeniería en Comunicación Multimedia de la UNEVE. El entorno fue modelado y texturizado en 3ds Max, e implementado en Unity, buscando representar de forma fiel la estructura y apariencia del edificio real.</p>
+                <a href="https://www.youtube.com/watch?v=ubiIlG-RpKk&t=76s" target="_blank" title="Ven a conocer el Edificio C" class="link-detalle">
+                    <img src="img/yutu.png" alt="Ver recorrido en YouTube" class="icono-click">
+                </a>
+            </div>
+            
+            <div class="item-ra">
+                <h4 class="titulo-proyecto-ra">Bill Cypher  de Gravity Falls</h4>
+                <img src="com/bill.png" data-hd="img/bill.png" alt="Modelo de Bill Cypher programado en Three.js" class="media-ra img-clickable" loading="lazy">
+                <p>Proyecto desarrollado mediante programación utilizando la librería Three.js. La escena fue construida a partir de figuras geométricas básicas y la aplicación de transformaciones.</p><br><br>
+                <a href="https://youtu.be/i3TKk8OyV7o" target="_blank" title="Ven más" class="link-detalle">
+                    <img src="img/yutu.png" alt="Ver proyecto en YouTube" class="icono-click">
+                </a>
+                
+            </div>
+        </div>
+    </section>
+    
+    
+    
+    
+    
+    
+    <section id="programacion">
+        <h2 class="titulo-izq">Programación</h2>
+        <p class="desc-seccion">La programación permite convertir ideas en experiencias digitales funcionales mediante el uso de diferentes lenguajes y tecnologías. A través de la lógica, la resolución de problemas y el desarrollo de código estructurado, es posible crear aplicaciones, videojuegos, herramientas interactivas y soluciones adaptadas a distintos entornos digitales.</p>
+        
+        <div class="contenedor-prog">
+            <div class="columna-prog">
+                <h3>Proyecto Manhattan</h3>
+                <img src="com/proyectom.png" data-hd="img/proyectom.png" alt="Videojuego Proyecto Manhattan en Three.js" class="img-clickable img-prog" loading="lazy">
+                <p class="desc-prog"><b>Trabajo colaborativo</b><br>Videojuego desarrollado utilizando la librería Three.js para la creación y renderizado de entornos 3D interactivos. El proyecto incorpora un sistema de colisiones que permite gestionar mecánicas de juego como la pérdida de vidas, la obtención de puntos y la interacción con distintos elementos del escenario.</p>
+                <a href="https://ricardoglezcis.github.io/proyecto-manhattan/" target="_blank" title="¡Vamos a jugar!" class="link-detalle">
+                    <img src="img/github2.png" alt="Repositorio Github" class="icono-click">
+                </a>
+            </div>
+
+            <div class="columna-prog">
+                <h3>Regalo y regala</h3>
+                <img src="com/regalo.png" data-hd="img/regalo.png" alt="Juego Regalo y Regala en Processing" class="img-clickable img-prog" loading="lazy">
+                <p class="desc-prog"><b>Trabajo colaborativo</b><br>Juego desarrollado en Processing utilizando Java, enfocado en mecánicas de movimiento, detección de colisiones y recolección de objetos. El objetivo principal consiste en desplazarse desde un punto de inicio hasta una meta establecida, evitando colisionar con las paredes del escenario, cualquier contacto reiniciar el juego.</p>
+                <a href="https://youtu.be/4VgxHLAnBYc" target="_blank" title="Ver gameplay" class="link-detalle">
+                    <img src="img/yutu.png" alt="Ver gameplay en YouTube" class="icono-click">
+                </a>
+            </div>
+        </div>
+    </section>
+    
+    
+    
+    
+    
+<section id="fotografia">
+        <h2 class="titulo-izq">Fotografía</h2>
+        <p class="desc-seccion">La fotografía, además de ser una de mis principales aficiones, representa una forma de expresión visual que me permite capturar y compartir mi manera de percibir el mundo. 
+            Ya sea mediante fotografía de paisaje, retrato o de producto, mi objetivo es crear imágenes que generen una conexión con el espectador y comuniquen una sensación, idea o experiencia. Considero que una buena fotografía no solo captura un momento, sino que también tiene la capacidad de provocar emociones.</p>
+        
+        <div class="collage-fotos">
+        
+		<img src="com/1.jpg" data-hd="img/1.JPG" alt="Monumento a la Revolución" class="img-clickable img-collage" loading="lazy">
+		<img src="com/2.jpg" data-hd="img/2.JPG" alt="Atardeser en el mar" class="img-clickable img-collage" loading="lazy">
+		<img src="com/3.jpg" data-hd="img/3.JPG" alt="Día de Muertos Una mirada" class="img-clickable img-collage" loading="lazy">
+		<img src="com/4.jpg" data-hd="img/4.JPG" alt="Día de Muertos La Elegancia" class="img-clickable img-collage" loading="lazy">
+		<img src="com/5.jpg" data-hd="img/5.JPG" alt="Cascada de Flores" class="img-clickable img-collage" loading="lazy">
+		<img src="com/6.jpg" data-hd="img/6.JPG" alt="Al Fondo" class="img-clickable img-collage" loading="lazy">
+		<img src="com/7.jpg" data-hd="img/7.JPG" alt="Las Palmeras" class="img-clickable img-collage" loading="lazy">
+		<img src="com/8.jpg" data-hd="img/8.JPG" alt="En la Sombra" class="img-clickable img-collage" loading="lazy">
+		<img src="com/9.jpg" data-hd="img/9.JPG" alt="Lujo" class="img-clickable img-collage" loading="lazy">
+		<img src="com/10.jpg" data-hd="img/10.JPG" alt="Café por la Tarde" class="img-clickable img-collage" loading="lazy">
+		<img src="com/11.jpg" data-hd="img/11.JPG" alt="Día de Muertos Tradición" class="img-clickable img-collage" loading="lazy">
+		<img src="com/12.jpg" data-hd="img/12.JPG" alt="Arco Natural" class="img-clickable img-collage" loading="lazy">
+		<img src="com/13.jpg" data-hd="img/13.JPG" alt="Reflejo Natural" class="img-clickable img-collage" loading="lazy">
+		<img src="com/14.jpg" data-hd="img/14.JPG" alt="Soda Italiana Mexicana" class="img-clickable img-collage" loading="lazy">
+		<img src="com/15.jpg" data-hd="img/15.JPG" alt="Día de Muertos Caminemos Juntos" class="img-clickable img-collage" loading="lazy">
+		<img src="com/16.jpg" data-hd="img/16.JPG" alt="Natural" class="img-clickable img-collage" loading="lazy">
+		<img src="com/17.jpg" data-hd="img/17.JPG" alt="La Icreible Naturalesa" class="img-clickable img-collage" loading="lazy">
+		<img src="com/18.jpg" data-hd="img/18.JPG" alt="Día de Muertos Protector" class="img-clickable img-collage" loading="lazy">
+		<img src="com/19.jpg" data-hd="img/19.JPG" alt="Vigilante" class="img-clickable img-collage" loading="lazy">
+		<img src="com/20.jpg" data-hd="img/20.JPG" alt="Opulencia" class="img-clickable img-collage" loading="lazy">
+		<img src="com/21.jpg" data-hd="img/21.JPG" alt="El Hogar del Profesional" class="img-clickable img-collage" loading="lazy">
+		<img src="com/22.jpg" data-hd="img/22.JPG" alt="Día de Muertos Entre Dos Tierras" class="img-clickable img-collage" loading="lazy">
+		<img src="com/23.jpg" data-hd="img/23.JPG" alt="Floreciendo" class="img-clickable img-collage" loading="lazy">
+		<img src="com/24.jpg" data-hd="img/24.JPG" alt="Chocolate" class="img-clickable img-collage" loading="lazy">
+		<img src="com/25.jpg" data-hd="img/25.JPG" alt="Día de Muertos La Única Segura" class="img-clickable img-collage" loading="lazy">
+		<img src="com/26.jpg" data-hd="img/26.JPG" alt="Solo un Momento" class="img-clickable img-collage" loading="lazy">
+		<img src="com/27.jpg" data-hd="img/27.JPG" alt="México Mágico" class="img-clickable img-collage" loading="lazy">
+		<img src="com/28.jpg" data-hd="img/28.JPG" alt="La Esencia" class="img-clickable img-collage" loading="lazy">
+		<img src="com/29.jpg" data-hd="img/29.JPG" alt="Parte del Valle" class="img-clickable img-collage" loading="lazy">
+			
+    </div>
+    </section>
+    
+    
+    
+
+    <section id="edicion-video">
+        <h2 class="titulo-izq">Edición de Video</h2>
+        <p class="desc-seccion">Experiencia en la edición de videos para redes sociales, proyectos corporativos y contenido de marca, enfocándome en la organización del material, integración de audio, transiciones y elementos visuales que refuercen el mensaje de cada proyecto.Enfoque orientado y adaptado a las necesidades de cada plataforma, manteniendo una narrativa visual que ayude a una comunicación efectiva con la audiencia.</p>
+
+        <div class="grid-video">
+            <div class="item-video">
+                <a href="https://www.tiktok.com/@uniconcatenados/video/7636526670916275477?is_from_webapp=1&sender_device=pc" target="_blank">
+                    <img src="img/mixue.jpg" alt="Video editado Mixue" class="img-video" loading="lazy">
+                </a>
+                <p class="desc-video">Desarrollo de contenido dinámico para redes sociales en la plataforma de Tiktok.</p>
+                <a href="https://www.tiktok.com/@uniconcatenados/video/7636526670916275477?is_from_webapp=1&sender_device=pc" target="_blank" title="Ver en TikTok" class="link-detalle">
+                    <img src="img/tkk.png" alt="Ver en TikTok" class="icono-click">
+                </a>
+            </div>
+            
+            
+
+            <div class="item-video">
+                <a href="https://www.tiktok.com/@uniconcatenados/video/7629769103569325333?is_from_webapp=1&sender_device=pc&web_id=7498591562772284934" target="_blank">
+                    <img src="img/juego.jpg" alt="Video editado juego en Tiktok" class="img-video" loading="lazy">
+                </a>
+                <p class="desc-video">Desarrollo de contenido dinámico para redes sociales en la plataforma de Tiktok.</p>
+                <a href="https://www.tiktok.com/@uniconcatenados/video/7629769103569325333?is_from_webapp=1&sender_device=pc&web_id=7498591562772284934" target="_blank" title="Ver en TikTok" class="link-detalle">
+                    <img src="img/tkk.png" alt="Ver en TikTok" class="icono-click">
+                </a>
+            </div>
+            
+
+            
+            <div class="item-video">
+                <a href="https://youtu.be/9WsVp8tI9Oo" target="_blank">
+                    <img src="img/ping.png" alt="Video La Finca del Gato" class="img-video" loading="lazy">
+                </a>
+                <p class="desc-video">Video informativo editado con una propuesta visual atractiva y dinámica.</p>
+                <a href="https://youtu.be/9WsVp8tI9Oo" target="_blank" title="Ver video" class="link-detalle">
+                    <img src="img/yutu.png" alt="Ver en YouTube" class="icono-click">
+                </a>
+            </div>
+
+            
+            
+            <div class="item-video">
+                <a href="https://www.youtube.com/watch?v=yz5dNZEaN0M" target="_blank">
+                    <img src="img/dis.png" alt="Video promocional Diseñorama" class="img-video" loading="lazy">
+                </a>
+                <p class="desc-video">Edición y animación de video promocional diseñado para generar expectativa.</p>
+                <a href="https://www.youtube.com/watch?v=yz5dNZEaN0M" target="_blank" title="Ver video" class="link-detalle">
+                    <img src="img/yutu.png" alt="Ver en YouTube" class="icono-click">
+                </a>
+            </div>
+            
+            
+        </div>
+    </section>
+    
+    
+    
+    
+    
+    <footer id="contacto">
+        <h3>Gustavo Bustamante</h3>
+        <p style="color: #000;">Ingeniero en Comunicación Multimedia</p>
+        
+        <div class="redes-sociales">
+            
+            <a href="mailto:gustavovazquez2803@gmail.com" title="gustavovazquez2803@gmail.com" class="link-detalle">
+                <img src="img/gmail.png" alt="Enviar Correo" class="icono-click">
+            </a>
+            
+            
+            <a href="https://www.instagram.com/gustavo28_03/?hl=es" target="_blank" title="Instagram" class="link-detalle">
+                <img src="img/ins.webp" alt="Perfil de Instagram" class="icono-click icono-ajuste">
+            </a>
+            
+            
+            <a href="https://wa.me/525529831705" target="_blank" title="55-29-83-17-05" class="link-detalle">
+                <img src="img/ws.webp" alt="Contactar por WhatsApp" class="icono-click icono-ajuste">
+            </a>
+        </div>
+    </footer>
+    
+    
+    
+    <script>
+        // ==============================================
+        // CARRUSELES VISIBLES EN LAS TARJETAS
+        // ==============================================
+        document.querySelectorAll(".carrusel-tarjeta").forEach((carrusel) => {
+            const imagen = carrusel.querySelector(".img-clickable");
+            const botonAnterior = carrusel.querySelector(".flecha-tarjeta.anterior");
+            const botonSiguiente = carrusel.querySelector(".flecha-tarjeta.siguiente");
+            const contenedorPuntos = carrusel.querySelector(".puntos-tarjeta");
+
+            if (!imagen || !botonAnterior || !botonSiguiente || !contenedorPuntos) return;
+
+            const miniaturas = (carrusel.dataset.imagenes || "")
+                .split(",")
+                .map(ruta => ruta.trim())
+                .filter(Boolean);
+            const imagenesGrandes = (imagen.dataset.galeria || "")
+                .split(",")
+                .map(ruta => ruta.trim())
+                .filter(Boolean);
+
+            if (!miniaturas.length) return;
+
+            let indice = 0;
+            imagen.dataset.indice = "0";
+
+            // Crear un punto por cada fotografía.
+            const puntos = miniaturas.map((ruta, i) => {
+                const punto = document.createElement("button");
+                punto.type = "button";
+                punto.className = "punto-tarjeta" + (i === 0 ? " activo" : "");
+                punto.setAttribute("aria-label", "Ver fotografía " + (i + 1));
+                punto.setAttribute("aria-pressed", i === 0 ? "true" : "false");
+                punto.addEventListener("click", () => mostrarImagen(i));
+                contenedorPuntos.appendChild(punto);
+                return punto;
+            });
+
+            function mostrarImagen(nuevoIndice) {
+                indice = (nuevoIndice + miniaturas.length) % miniaturas.length;
+                imagen.src = miniaturas[indice];
+                imagen.dataset.indice = String(indice);
+
+                // Mantener sincronizada la imagen de alta resolución del visor.
+                if (imagenesGrandes[indice]) {
+                    imagen.dataset.imagenActualHD = imagenesGrandes[indice];
+                }
+
+                puntos.forEach((punto, i) => {
+                    const activo = i === indice;
+                    punto.classList.toggle("activo", activo);
+                    punto.setAttribute("aria-pressed", activo ? "true" : "false");
+                });
+            }
+
+            botonAnterior.addEventListener("click", (evento) => {
+                evento.stopPropagation();
+                mostrarImagen(indice - 1);
+            });
+
+            botonSiguiente.addEventListener("click", (evento) => {
+                evento.stopPropagation();
+                mostrarImagen(indice + 1);
+            });
+
+            mostrarImagen(0);
+        });
+
+        // ==============================================
+        // VISOR AMPLIADO DE IMÁGENES Y GALERÍAS
+        // ==============================================
+        const modal = document.getElementById("visorHD");
+        const imagenHD = document.getElementById("imagenFullHD");
+        const videoHD = document.getElementById("videoFullHD");
+        const btnCerrar = modal.querySelector(".cerrar-modal");
+        const btnAnterior = document.getElementById("btnAnterior");
+        const btnSiguiente = document.getElementById("btnSiguiente");
+        const indicadoresGaleria = document.getElementById("indicadoresGaleria");
+
+        let galeriaActual = [];
+        let indiceActual = 0;
+
+        function actualizarVisor() {
+            if (!galeriaActual.length) return;
+            imagenHD.src = galeriaActual[indiceActual];
+
+            indicadoresGaleria.querySelectorAll(".punto-galeria").forEach((punto, i) => {
+                punto.classList.toggle("activo", i === indiceActual);
+                punto.setAttribute("aria-pressed", i === indiceActual ? "true" : "false");
+            });
+        }
+
+        function crearIndicadoresVisor() {
+            indicadoresGaleria.innerHTML = "";
+            galeriaActual.forEach((ruta, i) => {
+                const punto = document.createElement("button");
+                punto.type = "button";
+                punto.className = "punto-galeria" + (i === indiceActual ? " activo" : "");
+                punto.setAttribute("aria-label", "Ver fotografía " + (i + 1));
+                punto.addEventListener("click", (evento) => {
+                    evento.stopPropagation();
+                    indiceActual = i;
+                    actualizarVisor();
+                });
+                indicadoresGaleria.appendChild(punto);
+            });
+            indicadoresGaleria.style.display = galeriaActual.length > 1 ? "flex" : "none";
+        }
+
+        function abrirImagen(media) {
+            modal.style.display = "flex";
+            videoHD.pause();
+            videoHD.removeAttribute("src");
+            videoHD.style.display = "none";
+            imagenHD.style.display = "block";
+            galeriaActual = [];
+            indiceActual = 0;
+            indicadoresGaleria.innerHTML = "";
+            indicadoresGaleria.style.display = "none";
+
+            if (media.dataset.galeria) {
+                galeriaActual = media.dataset.galeria.split(",").map(ruta => ruta.trim()).filter(Boolean);
+                const indiceTarjeta = Number.parseInt(media.dataset.indice || "0", 10);
+                indiceActual = Number.isNaN(indiceTarjeta) ? 0 : Math.min(indiceTarjeta, galeriaActual.length - 1);
+                crearIndicadoresVisor();
+                btnAnterior.style.display = galeriaActual.length > 1 ? "block" : "none";
+                btnSiguiente.style.display = galeriaActual.length > 1 ? "block" : "none";
+                actualizarVisor();
+            } else {
+                const ruta = media.dataset.hd || media.getAttribute("src");
+                imagenHD.src = ruta;
+                btnAnterior.style.display = "none";
+                btnSiguiente.style.display = "none";
+            }
+        }
+
+        document.querySelectorAll(".img-clickable").forEach((media) => {
+            media.addEventListener("click", () => abrirImagen(media));
+        });
+
+        btnSiguiente.addEventListener("click", (evento) => {
+            evento.stopPropagation();
+            if (galeriaActual.length > 1) {
+                indiceActual = (indiceActual + 1) % galeriaActual.length;
+                actualizarVisor();
+            }
+        });
+
+        btnAnterior.addEventListener("click", (evento) => {
+            evento.stopPropagation();
+            if (galeriaActual.length > 1) {
+                indiceActual = (indiceActual - 1 + galeriaActual.length) % galeriaActual.length;
+                actualizarVisor();
+            }
+        });
+
+        function cerrarModal() {
+            modal.style.display = "none";
+            imagenHD.removeAttribute("src");
+            videoHD.pause();
+            videoHD.removeAttribute("src");
+            galeriaActual = [];
+            indicadoresGaleria.innerHTML = "";
+            indicadoresGaleria.style.display = "none";
+        }
+
+        btnCerrar.addEventListener("click", cerrarModal);
+
+        modal.addEventListener("click", (evento) => {
+            if (evento.target === modal) cerrarModal();
+        });
+
+        // Cerrar el visor con la tecla Escape.
+        document.addEventListener("keydown", (evento) => {
+            if (modal.style.display !== "flex") return;
+            if (evento.key === "Escape") cerrarModal();
+            if (evento.key === "ArrowRight" && galeriaActual.length > 1) {
+                indiceActual = (indiceActual + 1) % galeriaActual.length;
+                actualizarVisor();
+            }
+            if (evento.key === "ArrowLeft" && galeriaActual.length > 1) {
+                indiceActual = (indiceActual - 1 + galeriaActual.length) % galeriaActual.length;
+                actualizarVisor();
+            }
+        });
+    </script>
+    
+    
+</body>
+</html>
